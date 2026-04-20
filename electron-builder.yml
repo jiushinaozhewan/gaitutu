@@ -1,0 +1,52 @@
+appId: com.gaitutu.app
+productName: 改图图
+directories:
+  buildResources: build
+files:
+  - '!**/.vscode/*'
+  - '!src/*'
+  - '!electron.vite.config.{js,ts,mjs,cjs}'
+  - '!{.eslintignore,.eslintrc.cjs,.prettierignore,.prettierrc.yaml,dev-app-update.yml,CHANGELOG.md,README.md}'
+  - '!{.env,.env.*,.npmrc,pnpm-lock.yaml}'
+  - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
+  - '!scripts/**'
+  - '!docs/**'
+  - '!node_modules_locked/**'
+asarUnpack:
+  - resources/**
+extraResources:
+  - from: build/icon.png
+    to: icon.png
+win:
+  executableName: gaitutu
+  icon: build/icon.ico
+  # artifactName 仅对 nsis 生效；portable/zip 各自独立命名
+  artifactName: 改图图-${version}-setup.${ext}
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+    - target: zip
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  artifactName: 改图图-${version}-setup.${ext}
+  shortcutName: 改图图
+  uninstallDisplayName: 改图图
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+portable:
+  artifactName: 改图图-${version}-portable.${ext}
+  requestExecutionLevel: user
+  # 单 exe 双击运行时会把内容解压到 %TEMP%；用户友好的可执行名
+  unicode: true
+npmRebuild: false
+

@@ -1,0 +1,12 @@
+node_modules/
+node_modules_locked/
+out/
+dist/
+*.log
+.DS_Store
+.vscode/
+.idea/
+.env
+.env.local
+tmp_*
+coverage/
